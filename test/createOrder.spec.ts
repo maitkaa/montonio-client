@@ -87,8 +87,8 @@ describe("Create order", () => {
                 amount: 99,
             },
         };
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
-        await expect(client.createOrder(extendedOrderData)).rejects.toThrowError(ERRORS.INVALID_HIRE_PURCHASE_AMOUNT);
+         
+        await expect(client.createOrder(extendedOrderData)).rejects.toThrow(ERRORS.INVALID_HIRE_PURCHASE_AMOUNT);
     });
 
     it("should throw error for invalid Blik currency", async () => {
@@ -100,8 +100,8 @@ describe("Create order", () => {
                 currency: Currency.EUR,
             },
         };
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
-        await expect(client.createOrder(extendedOrderData)).rejects.toThrowError(ERRORS.INVALID_CURRENCY);
+         
+        await expect(client.createOrder(extendedOrderData)).rejects.toThrow(ERRORS.INVALID_CURRENCY);
     });
 
     it("should throw error for invalid Bnpl period", async () => {
@@ -116,8 +116,8 @@ describe("Create order", () => {
                 },
             },
         };
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
-        await expect(client.createOrder(extendedOrderData)).rejects.toThrowError(ERRORS.INVALID_BNPL_PERIOD);
+         
+        await expect(client.createOrder(extendedOrderData)).rejects.toThrow(ERRORS.INVALID_BNPL_PERIOD);
     });
 
     it("should throw error for invalid Bnpl amount for period 1", async () => {
@@ -133,8 +133,8 @@ describe("Create order", () => {
                 amount: 29,
             },
         };
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
-        await expect(client.createOrder(extendedOrderData)).rejects.toThrowError(ERRORS.INVALID_BNPL_AMOUNT_PERIOD_1);
+         
+        await expect(client.createOrder(extendedOrderData)).rejects.toThrow(ERRORS.INVALID_BNPL_AMOUNT_PERIOD_1);
     });
 
     it("should throw error for invalid Bnpl amount for period 2", async () => {
@@ -150,8 +150,8 @@ describe("Create order", () => {
                 amount: 74,
             },
         };
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
-        await expect(client.createOrder(extendedOrderData)).rejects.toThrowError(ERRORS.INVALID_BNPL_AMOUNT_PERIOD_2_3);
+         
+        await expect(client.createOrder(extendedOrderData)).rejects.toThrow(ERRORS.INVALID_BNPL_AMOUNT_PERIOD_2_3);
     });
 
 
@@ -162,8 +162,8 @@ describe("Create order", () => {
             .post("/api/orders")
             .replyWithError(errorMessage);
 
-        await expect(client.createOrder(orderData)).rejects.toThrowError(
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
+        await expect(client.createOrder(orderData)).rejects.toThrow(
+             
             `${ERRORS.NETWORK_ERROR}${errorMessage}`
         );
     });

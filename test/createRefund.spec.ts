@@ -40,8 +40,8 @@ describe("MontonioClient Refund Creation", () => {
     it("should throw error for invalid amount format", async () => {
         const orderUuid = "testOrderUuid";
         const amount = 100.123;
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
-        await expect(client.createRefund(orderUuid, amount)).rejects.toThrowError(ERRORS.INVALID_AMOUNT_FORMAT);
+         
+        await expect(client.createRefund(orderUuid, amount)).rejects.toThrow(ERRORS.INVALID_AMOUNT_FORMAT);
     });
 
     it("should handle errors", async () => {
@@ -53,8 +53,8 @@ describe("MontonioClient Refund Creation", () => {
             .post("/api/refunds")
             .replyWithError(errorMessage);
 
-        await expect(client.createRefund(orderUuid, amount)).rejects.toThrowError(
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access
+        await expect(client.createRefund(orderUuid, amount)).rejects.toThrow(
+             
             `${ERRORS.NETWORK_ERROR}${errorMessage}`
         );
     });

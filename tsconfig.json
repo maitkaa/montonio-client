@@ -1,16 +1,16 @@
 {
     "compilerOptions": {
-        "target": "es5",
+        "target": "es2022",
         "module": "commonjs",
         "outDir": "dist",
         "strict": true,
         "esModuleInterop": true,
         "allowJs": true,
-        "forceConsistentCasingInFileNames": true
+        "forceConsistentCasingInFileNames": true,
+        "types": ["node", "jest"]
     },
     "include": [
         "src/**/*.ts",
         "test/**/*.ts"
     ]
 }
-

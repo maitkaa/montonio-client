@@ -140,6 +140,9 @@ const methods = await client.getPaymentMethods();
 // Retrieve an order by UUID
 const order = await client.getOrder('order-uuid');
 
+// Verify and decode an order token (throws if the signature or access key doesn't match)
+const details = await client.validateOrder(orderToken);
+
 // Check if an order is paid (from webhook token)
 const paid = await client.isOrderPaid(orderToken);
 
@@ -149,8 +152,8 @@ const refund = await client.createRefund('order-uuid', 49.99);
 // List payouts (requires storeUuid in options)
 const payouts = await client.listPayouts({ limit: 50, offset: 0, order: 'DESC' });
 
-// Export payout report
-const { PayoutOutputType } = require('@almightytech/montonio-client');
+// Export payout report (requires storeUuid in options)
+// import { PayoutOutputType } from '@almightytech/montonio-client';
 const url = await client.exportPayments('payout-uuid', PayoutOutputType.EXCEL);
 
 // Get store balances
@@ -231,7 +234,7 @@ const labelUrl = await shipping.getShipmentLabel('shipment-uuid');
 | `sandbox` | `boolean` | | Use sandbox environment (default: `true`) |
 | `url` | `string` | | Override base URL |
 | `endpoints` | `object` | | Override individual endpoint paths |
-| `storeUuid` | `string` | | Required for payout statistics |
+| `storeUuid` | `string` | | Required for `listPayouts` and `exportPayments` |
 
 ### `MontonioShippingClientOptions`
 
