@@ -1,6 +1,6 @@
 {
   "name": "@almightytech/montonio-client",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "author": "Mait Kaasik",
   "repository": "https://github.com/maitkaa/montonio-client",
   "description": "Unofficial Montonio API client",
