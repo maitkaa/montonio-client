@@ -6,6 +6,8 @@ export interface BankLinkProviders {
 export interface OtherPaymentInitiation {
     processor: string;
     logoUrl: string;
+    /** Present on card and wallet methods */
+    requiredToBeEnabled?: boolean;
 }
 
 export interface PaymentInitiation {
@@ -19,18 +21,25 @@ export interface PaymentMethods {
     blik: OtherPaymentInitiation;
     bnpl: OtherPaymentInitiation;
     hirePurchase: OtherPaymentInitiation;
+    applePay?: OtherPaymentInitiation;
+    googlePay?: OtherPaymentInitiation;
+    mobilePay?: OtherPaymentInitiation;
 }
 
 export interface PaymentMethodsEntity {
     name: string;
     logoUrl: string;
     supportedCurrencies: string[];
-    uiPosition: number;
+    /** Not in the documented response; may be absent */
+    uiPosition?: number;
     code: string;
 }
 
 export interface PaymentMethodsResponse {
-    uuid: string;
+    /** Store UUID */
+    id: string;
+    /** @deprecated The API returns `id`, not `uuid`. */
+    uuid?: string;
     name: string;
     paymentMethods: PaymentMethods;
 }
