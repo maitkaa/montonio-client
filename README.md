@@ -1,6 +1,6 @@
 # Unofficial Montonio API Client
 
-![CI/CD](https://github.com/maitkaa/montonio-client/actions/workflows/release.yml/badge.svg)
+![CI](https://github.com/maitkaa/montonio-client/actions/workflows/test-build.yml/badge.svg)
 [![npm version](https://badgen.net/npm/v/@almightytech/montonio-client)](https://www.npmjs.com/package/@almightytech/montonio-client)
 ![GitHub release](https://badgen.net/github/release/maitkaa/montonio-client)
 
