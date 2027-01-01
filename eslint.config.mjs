@@ -35,7 +35,12 @@ export default defineConfig(
             "import-x/resolver-next": [createNodeResolver()],
         },
         rules: {
-            "@stylistic/object-curly-spacing": ["error", "always"],
+            // Replaces the deprecated "@stylistic/object-curly-spacing": ["error", "always"].
+            // Only brace lists are checked; (), [] and <> stay unchecked as before.
+            "@stylistic/list-style": ["error", {
+                singleLine: { spacing: "always" },
+                overrides: { "()": "off", "[]": "off", "<>": "off" },
+            }],
             "object-shorthand": "warn",
             "prefer-const": "error",
             "@typescript-eslint/no-unused-vars": "error",

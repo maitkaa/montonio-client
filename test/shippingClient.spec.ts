@@ -379,8 +379,15 @@ describe("MontonioShippingClient", () => {
             calculationDetails: {
                 estimatedParcels: [
                     {
-                        length: 20, width: 15, height: 10, dimensionUnit: "cm", actualWeight: 0.5,
-                        volumetricWeight: 0.75, chargeableWeight: 0.75, weightUnit: "kg", bufferApplied: 0,
+                        length: 20,
+                        width: 15,
+                        height: 10,
+                        dimensionUnit: "cm",
+                        actualWeight: 0.5,
+                        volumetricWeight: 0.75,
+                        chargeableWeight: 0.75,
+                        weightUnit: "kg",
+                        bufferApplied: 0,
                     },
                 ],
             },
