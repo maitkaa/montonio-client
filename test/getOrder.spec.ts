@@ -118,7 +118,7 @@ describe("MontonioClient Order Retrieval", () => {
             .get(`/api/orders/${orderUuid}`)
             .reply(500, { message: errorMessage });
 
-        await expect(client.getOrder(orderUuid)).rejects.toThrowError(
+        await expect(client.getOrder(orderUuid)).rejects.toThrow(
             `API request failed: Request failed with status code 500 Montonio response: ${errorMessage}`
         );
     });

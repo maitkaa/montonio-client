@@ -26,11 +26,44 @@ export abstract class MontonioBaseClient {
         };
     }
 
+    /**
+     * Sign a request payload (POST endpoints of the Payments API expect `{ data: token }`).
+     */
+    protected signPayload(payload: object): string {
+        return jwt.sign({ accessKey: this.accessKey, ...payload }, this.secretKey, {
+            algorithm: "HS256",
+            expiresIn: "10m",
+        });
+    }
+
+    /**
+     * Verify a JWT issued by Montonio with the secret key (HS256 only).
+     * Throws `Error(errorMessage)` if the token is missing, malformed, expired or has an invalid signature.
+     */
+    protected verifyToken<T extends object>(token: unknown, errorMessage: string): T {
+        if (typeof token !== "string" || token.length === 0) throw new Error(errorMessage);
+        let decoded: string | jwt.JwtPayload;
+        try {
+            decoded = jwt.verify(token, this.secretKey, { algorithms: ["HS256"] });
+        } catch {
+            throw new Error(errorMessage);
+        }
+        if (!decoded || typeof decoded !== "object") throw new Error(errorMessage);
+        return decoded as T;
+    }
+
     protected handleAxiosError(error: unknown): never {
         if (axios.isAxiosError(error)) {
-            const axiosError = error as AxiosError<MontonioErrorResponse>;
+            const axiosError = error as AxiosError<MontonioErrorResponse | undefined>;
             if (axiosError.response) {
-                throw new ApiError(`${ERRORS.API_REQUEST_FAILED}${axiosError.message} ${ERRORS.API_MONTONIO_RESPONSE}${axiosError.response.data.message}`);
+                const data = axiosError.response.data;
+                const rawMessage = data && typeof data === "object" ? data.message : data;
+                const message = Array.isArray(rawMessage) ? rawMessage.join(", ") : String(rawMessage ?? "");
+                throw new ApiError(
+                    `${ERRORS.API_REQUEST_FAILED}${axiosError.message} ${ERRORS.API_MONTONIO_RESPONSE}${message}`,
+                    axiosError.response.status,
+                    data,
+                );
             } else if (axiosError.request) {
                 throw new NetworkError(`${ERRORS.NETWORK_ERROR}${axiosError.message}`);
             } else {
