@@ -1,11 +1,17 @@
 {
     "compilerOptions": {
-        "target": "es5",
-        "module": "commonjs",
+        "target": "es2022",
+        "lib": ["es2022"],
+        "module": "node16",
+        "moduleResolution": "node16",
         "outDir": "dist",
+        "rootDir": ".",
+        "types": ["node", "jest"],
         "strict": true,
         "esModuleInterop": true,
+        "isolatedModules": true,
         "allowJs": true,
+        "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true
     },
     "include": [
@@ -13,4 +19,3 @@
         "test/**/*.ts"
     ]
 }
-
