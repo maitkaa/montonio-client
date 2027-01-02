@@ -52,5 +52,9 @@
     "axios": "^1.23.0",
     "jsonwebtoken": "^9.0.3",
     "qs": "^6.17.2"
+  },
+  "overrides": {
+    "glob": "^15.0.14",
+    "minimatch": "^11.0.8"
   }
 }
